@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/css/flag-icons.min.css">
-  <link rel="stylesheet" href="style.css?v=20261121fix9">
+  <link rel="stylesheet" href="style.css?v=20261203reviewsOverlay">
   <link rel="icon" href="images/Logo.png">
   <script type="application/ld+json">
   {
@@ -286,13 +286,46 @@
     <section class="testimonials section">
       <div class="container">
         <div class="section-heading section-heading--center">
-          <span class="section-kicker" data-i18n="reviews_kicker">Customer stories</span>
-          <h2 data-i18n="reviews_title">What our guests say</h2>
+          <span class="section-kicker" data-i18n="reviews_kicker">Google Maps reviews</span>
+          <h2 data-i18n="reviews_title">What our customers say</h2>
         </div>
-        <div class="review-grid">
-          <article><div class="stars">★★★★★</div><p data-i18n="review1">“The scooter was clean and the staff were very welcoming. A perfect way to explore Da Nang.”</p><strong>Nguyễn Văn An</strong></article>
-          <article><div class="stars">★★★★★</div><p data-i18n="review2">“Quick rental process and a great price. The team was helpful whenever I needed directions.”</p><strong>Trần Thị Hoa</strong></article>
-          <article><div class="stars">★★★★★</div><p data-i18n="review3">“Reliable vehicle and excellent 24/7 support. I would happily rent from BeFree again.”</p><strong>Lê Văn Trung</strong></article>
+        <div class="review-carousel" data-review-carousel>
+          <div class="review-viewport" data-review-viewport>
+            <div class="review-grid" data-review-track>
+              <article class="review-card">
+                <div class="stars" aria-label="5 stars">★★★★★</div>
+                <blockquote class="review-quote">“Perfect renting experience, the brother is so polite and help me many things, full of grateful and sincerely recommend the motor renting for anyone who uses the Google Map, and if I go here next time, maybe we still choose this one without any doubt.”</blockquote>
+                <div class="review-attribution">
+                  <strong>Tsz Yan Wong</strong>
+                  <span data-i18n="review_source">5-star Google Maps review · Original in English</span>
+                </div>
+                <a class="review-link" href="https://maps.app.goo.gl/FnP3K4GT5erNgaSP6" target="_blank" rel="noopener" data-i18n="review_link">View this review on Google Maps</a>
+              </article>
+              <article class="review-card">
+                <div class="stars" aria-label="5 stars">★★★★★</div>
+                <blockquote class="review-quote">“Xuất sắc, anh chị chủ siêu dễ thương và nhiệt tình. Thủ tục nhanh gọn, đổi pin miễn phí, chắc chắn sẽ quay lại — ai đến Đà Nẵng có nhu cầu thì nên trải nghiệm dịch vụ này nhé.”</blockquote>
+                <div class="review-attribution">
+                  <strong>khoa</strong>
+                  <span data-i18n="review_source">5-star Google Maps review</span>
+                </div>
+                <a class="review-link" href="https://maps.app.goo.gl/uzVN1zU4u7nmV7PW8" target="_blank" rel="noopener" data-i18n="review_link">View this review on Google Maps</a>
+              </article>
+              <article class="review-card">
+                <div class="stars" aria-label="5 stars">★★★★★</div>
+                <blockquote class="review-quote">“Xe mới cứng, biển số để trong cốp còn chưa kịp lắp 😆 Xe êm, đổi pin miễn phí, thoải mái vi vu đến tận Hội An. Nhân viên nhiệt tình, cần xe gấp mà vẫn giao tận nơi. 👍👍 Recommend mọi người trải nghiệm”</blockquote>
+                <div class="review-attribution">
+                  <strong>Ngọc Bảo</strong>
+                  <span data-i18n="review_source">5-star Google Maps review</span>
+                </div>
+                <a class="review-link" href="https://maps.app.goo.gl/sa2d3CQaLmreXrcRA" target="_blank" rel="noopener" data-i18n="review_link">View this review on Google Maps</a>
+              </article>
+            </div>
+            <div class="review-controls">
+              <button class="review-control-button" type="button" data-review-previous data-i18n-aria-label="review_previous" aria-label="Previous review"><span aria-hidden="true">&#8249;</span></button>
+              <div class="review-dots" data-review-dots role="group" data-i18n-aria-label="review_choose" aria-label="Choose a review"></div>
+              <button class="review-control-button" type="button" data-review-next data-i18n-aria-label="review_next" aria-label="Next review"><span aria-hidden="true">&#8250;</span></button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -398,6 +431,6 @@
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.3 1.2.4 2.5.6 3.8.6.6 0 1.1.5 1.1 1.1v3.5c0 .6-.5 1.1-1.1 1.1A19.1 19.1 0 0 1 1.1 4.1c0-.6.5-1.1 1.1-1.1h3.5c.6 0 1.1.5 1.1 1.1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1l-2.2 1.8z"/></svg>
     </button>
   </div>
-  <script src="script.js?v=20261122bookingState"></script>
+  <script src="script.js?v=20261203reviewsSlider"></script>
 </body>
 </html>
