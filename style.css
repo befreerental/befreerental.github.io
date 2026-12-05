@@ -141,6 +141,18 @@ button, input { font: inherit; }
 .form-message { min-height: 18px; margin: 10px 0 0; text-align: center; color: #27804b; font-size: 12px; }
 .testimonials { background: #fff; }
 .review-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.review-carousel.is-ready .review-track-clip { overflow: hidden; }
+.review-carousel.is-ready .review-viewport { position: relative; overflow: hidden; padding: 0 48px 58px; }
+.review-carousel.is-ready .review-grid { display: flex; grid-template-columns: none; gap: 20px; transition: transform .35s ease; }
+.review-carousel.is-ready .review-card { flex: 0 0 calc((100% - 40px) / 3); min-width: 0; }
+.review-carousel.is-ready .review-controls { position: absolute; z-index: 2; inset: 0; display: block; margin: 0; pointer-events: none; }
+.review-control-button { position: absolute; top: calc((100% - 58px) / 2); width: 42px; height: 42px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255,255,255,.92); color: var(--ink); box-shadow: 0 8px 20px rgba(23,32,42,.18); cursor: pointer; transform: translateY(-50%); pointer-events: auto; }
+.review-control-button[data-review-previous] { left: 3px; }
+.review-control-button[data-review-next] { right: 3px; }
+.review-control-button span { height: 31px; font-size: 34px; line-height: 26px; }
+.review-dots { position: absolute; left: 50%; bottom: 14px; display: flex; align-items: center; justify-content: center; gap: 7px; transform: translateX(-50%); pointer-events: auto; }
+.review-dot { width: 8px; height: 8px; padding: 0; border: 1px solid var(--gold-dark); border-radius: 50%; background: rgba(245,184,0,.2); cursor: pointer; }
+.review-dot[aria-current="true"] { width: 24px; border-radius: 8px; background: var(--gold); }
 .review-card { display: flex; flex-direction: column; padding: 30px; border: 1px solid var(--line); border-radius: 12px; }
 .review-controls { display: none; }
 .stars { color: var(--gold); letter-spacing: 3px; }
@@ -279,21 +291,16 @@ button, input { font: inherit; }
   .intro__image { min-height: 340px; }
   .service-grid { grid-template-columns: 1fr; }
   .review-grid { grid-template-columns: 1fr; }
-  .review-carousel.is-ready .review-viewport { position: relative; overflow: hidden; touch-action: pan-y; }
-  .review-carousel.is-ready .review-grid { display: flex; grid-template-columns: none; gap: 0; transition: transform .35s ease; }
+  .review-carousel.is-ready .review-viewport { padding: 0; touch-action: pan-y; }
+  .review-carousel.is-ready .review-grid { gap: 0; }
   .review-carousel.is-ready .review-card { flex: 0 0 100%; width: 100%; padding: 24px 52px 58px; }
   .review-quote { font-size: 13px; line-height: 1.65; }
   .review-attribution strong { font-size: 13px; }
   .review-attribution span, .review-link { font-size: 11px; }
   .review-link { overflow-wrap: anywhere; }
-  .review-carousel.is-ready .review-controls { position: absolute; z-index: 2; inset: 0; display: block; margin: 0; pointer-events: none; }
-  .review-control-button { position: absolute; top: 50%; width: 42px; height: 42px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255,255,255,.92); color: var(--ink); box-shadow: 0 8px 20px rgba(23,32,42,.18); cursor: pointer; transform: translateY(-50%); pointer-events: auto; }
+  .review-control-button { top: 50%; }
   .review-control-button[data-review-previous] { left: 5px; }
   .review-control-button[data-review-next] { right: 5px; }
-  .review-control-button span { height: 31px; font-size: 34px; line-height: 26px; }
-  .review-dots { position: absolute; left: 50%; bottom: 14px; display: flex; align-items: center; justify-content: center; gap: 7px; transform: translateX(-50%); pointer-events: auto; }
-  .review-dot { width: 8px; height: 8px; padding: 0; border: 1px solid var(--gold-dark); border-radius: 50%; background: rgba(245,184,0,.2); cursor: pointer; }
-  .review-dot[aria-current="true"] { width: 24px; border-radius: 8px; background: var(--gold); }
   .review-controls button:focus-visible { outline: 3px solid rgba(245,184,0,.45); outline-offset: 2px; }
   .why-grid { grid-template-columns: 1fr 1fr; }
   .why-grid article { min-height: 390px; }

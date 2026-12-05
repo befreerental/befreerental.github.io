@@ -297,13 +297,24 @@ if (reviewCarousel) {
   let pointerInput = false;
   let touchStartX = null;
 
+  function reviewsPerPage() {
+    return mobileReviews.matches ? 1 : 3;
+  }
+
+  function reviewPageCount() {
+    return Math.ceil(reviewCards.length / reviewsPerPage());
+  }
+
   function updateReview(index) {
-    currentReview = (index + reviewCards.length) % reviewCards.length;
-    reviewTrack.style.transform = mobileReviews.matches
-      ? `translateX(-${currentReview * 100}%)`
-      : "";
+    const perPage = reviewsPerPage();
+    const pageCount = reviewPageCount();
+    const pageIndex = ((Math.floor(index / perPage) % pageCount) + pageCount) % pageCount;
+    const firstReview = pageIndex * perPage;
+    currentReview = firstReview;
+    const offset = reviewCards[firstReview].offsetLeft - reviewCards[0].offsetLeft;
+    reviewTrack.style.transform = `translateX(-${offset}px)`;
     reviewCards.forEach((card, cardIndex) => {
-      const hidden = mobileReviews.matches && cardIndex !== currentReview;
+      const hidden = cardIndex < firstReview || cardIndex >= firstReview + perPage;
       if (hidden) {
         card.setAttribute("aria-hidden", "true");
       } else {
@@ -312,7 +323,7 @@ if (reviewCarousel) {
       card.inert = hidden;
     });
     [...reviewDots.children].forEach((dot, dotIndex) => {
-      dot.setAttribute("aria-current", String(dotIndex === currentReview));
+      dot.setAttribute("aria-current", String(dotIndex === pageIndex));
     });
   }
 
@@ -344,20 +355,26 @@ if (reviewCarousel) {
     scheduleReviewAutoplay();
   }
 
-  reviewCards.forEach((_, index) => {
-    const dot = document.createElement("button");
-    const label = getActiveTranslations().review_show.replace("{number}", String(index + 1));
-    dot.type = "button";
-    dot.className = "review-dot";
-    dot.dataset.i18nAriaLabel = "review_show";
-    dot.dataset.i18nAriaNumber = String(index + 1);
-    dot.setAttribute("aria-label", label);
-    dot.addEventListener("click", () => goToReview(index));
-    reviewDots.appendChild(dot);
-  });
+  function renderReviewDots() {
+    reviewDots.replaceChildren();
+    for (let pageIndex = 0; pageIndex < reviewPageCount(); pageIndex += 1) {
+      const firstReview = pageIndex * reviewsPerPage();
+      const dot = document.createElement("button");
+      const label = getActiveTranslations().review_show.replace("{number}", String(firstReview + 1));
+      dot.type = "button";
+      dot.className = "review-dot";
+      dot.dataset.i18nAriaLabel = "review_show";
+      dot.dataset.i18nAriaNumber = String(firstReview + 1);
+      dot.setAttribute("aria-label", label);
+      dot.addEventListener("click", () => goToReview(firstReview));
+      reviewDots.appendChild(dot);
+    }
+  }
 
-  previousReviewButton.addEventListener("click", () => goToReview(currentReview - 1));
-  nextReviewButton.addEventListener("click", () => goToReview(currentReview + 1));
+  renderReviewDots();
+
+  previousReviewButton.addEventListener("click", () => goToReview(currentReview - reviewsPerPage()));
+  nextReviewButton.addEventListener("click", () => goToReview(currentReview + reviewsPerPage()));
 
   reviewCarousel.addEventListener("mouseenter", () => {
     if (hoverPointer.matches) {
@@ -382,7 +399,7 @@ if (reviewCarousel) {
     if (touchStartX !== null) {
       const distance = event.clientX - touchStartX;
       if (Math.abs(distance) > 40) {
-        goToReview(currentReview + (distance < 0 ? 1 : -1));
+        goToReview(currentReview + (distance < 0 ? reviewsPerPage() : -reviewsPerPage()));
       }
     }
     touchStartX = null;
@@ -408,6 +425,7 @@ if (reviewCarousel) {
   });
 
   mobileReviews.addEventListener("change", () => {
+    renderReviewDots();
     updateReview(currentReview);
     scheduleReviewAutoplay();
   });
